@@ -113,7 +113,8 @@ and live timing.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2016/repos/MAPIRlab__rf2o_laser_odometry
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/MAPIRlab__rf2o_laser_odometry.git
+cd MAPIRlab__rf2o_laser_odometry
 docker build --progress=plain -t osrr/mapirlab__rf2o_laser_odometry:demo .
 docker run --rm --name osrr_rf2o -e ROS_DOMAIN_ID=216 osrr/mapirlab__rf2o_laser_odometry:demo
 # keep the intermediate trajectories:  -v $PWD/out:/out -e WORK=/out
