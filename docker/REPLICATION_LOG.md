@@ -10,17 +10,17 @@ ros: ROS 2 Humble
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/run_demo.sh, docker/rf2o_params.yaml, docker/gen_synth.py, docker/clf2scans.py, docker/evaluate.py, docker/scan_player.py, docker/eval/CMakeLists.txt, docker/eval/rf2o_offline.cpp, docker/eval/csm_offline.c
 base_image: ros:humble
-gpu_required: no
+gpu_required: "no"
 data: synthetic (ray-cast 2D scans with exact GT, generated at run time) + downloaded Intel Research Lab CARMEN log and reference relations (Freiburg SLAM benchmark, 16 MB)
 demo: rf2o vs PL-ICP (csm) on synthetic GT sequences (0 and 1 cm noise) and on the Intel lab log (Kuemmerle relation metric, plus wheel odometry), timing per scan, and the upstream ROS 2 node fed live /scan messages
 run_command: docker build --progress=plain -t osrr/mapirlab__rf2o_laser_odometry:demo . && docker run --rm --name osrr_rf2o -e ROS_DOMAIN_ID=216 osrr/mapirlab__rf2o_laser_odometry:demo
 result: partial
-result_detail: Synthetic 725 scans/57.9 m, 1 cm noise: rf2o 1.7 mm and 0.013 deg per-scan error, 0.61% end drift (PL-ICP 1.2 mm, 0.04%); Intel 13631 scans: local relations rf2o 2.5 cm/0.28 deg vs PL-ICP 6.8 cm/0.25 deg vs wheel 2.3 cm/1.5 deg; rf2o 0.07-0.24 ms/scan vs PL-ICP 0.24-1.2 ms (load ~14); ROS 2 node 724/725 odom msgs; [demo] RESULT: PASS
+result_detail: "Synthetic 725 scans/57.9 m, 1 cm noise: rf2o 1.7 mm and 0.013 deg per-scan error, 0.61% end drift (PL-ICP 1.2 mm, 0.04%); Intel 13631 scans: local relations rf2o 2.5 cm/0.28 deg vs PL-ICP 6.8 cm/0.25 deg vs wheel 2.3 cm/1.5 deg; rf2o 0.07-0.24 ms/scan vs PL-ICP 0.24-1.2 ms (load ~14); ROS 2 node 724/725 odom msgs; [demo] RESULT: PASS"
 fixes: none to upstream; node param init_pose_from_topic:='' cannot be passed with -p on the CLI (rcl parse error), passed via a params YAML; csm (PL-ICP baseline) built from source at pinned commit dff2557; offline harness drives CLaserOdometry2D without the node's scan-dropping polling loop
 image_size: 973 MB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
